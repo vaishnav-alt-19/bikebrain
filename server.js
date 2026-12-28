@@ -14,6 +14,15 @@ app.get("/bikes", (req, res) => {
     res.json(bikes);
 });
 
+app.get("/bikes/:id",(req,res)=>{
+    const id =Number(req.params.id)
+    const bike = bikes.find(b => b.id === id)
+    if (!bike) {
+        return res.status(404).json({ error: "Bike not found" });
+    }
+    res.json(bike);
+});
+
 app.listen(5000, () => {
     console.log("Server running on http://localhost:5000");
 });
