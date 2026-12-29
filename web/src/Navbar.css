@@ -1,0 +1,10 @@
+.navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: 16px; padding: 12px 24px; background: #14213d; color: white; border-radius: 12px; }
+.logo { color: white; font-size: 24px; font-weight: bold; text-decoration: none; }
+.logo span { color: #e53935; }
+.search-box { display: flex; flex: 1; max-width: 500px; padding: 4px; background: white; border-radius: 8px; }
+.search-box input { flex: 1; min-width: 0; border: none; outline: none; padding: 8px 12px; }
+.search-box button { background: #e53935; color: white; border: none; border-radius: 6px; padding: 8px 20px; cursor: pointer; }
+.nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.nav-actions a { color: white; text-decoration: none; }
+.nav-actions a:hover { color: #ff8a80; }
+.nav-actions select { padding: 6px; border-radius: 6px; }
