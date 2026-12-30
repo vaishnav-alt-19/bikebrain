@@ -11,3 +11,12 @@
 
 
 
+.ticker { margin-top: 24px; overflow: hidden; background: #e53935; color: white; padding: 12px 0; font-weight: bold; }
+.ticker-track { display: flex; width: max-content; animation: scroll-left 30s linear infinite; }
+.ticker-track span { white-space: pre; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
