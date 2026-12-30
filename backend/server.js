@@ -4,7 +4,8 @@ const mongoose = require("mongoose");
 const Brand = require("./model/brand_logos");
 require("dotenv").config();
 const port = 5000;
-
+const cors = require("cors");
+app.use(cors({ origin: "http://localhost:5173" }));
 // Connect to MongoDB
 
 mongoose.connect(process.env.MONGO_URI)

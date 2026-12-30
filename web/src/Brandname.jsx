@@ -1,54 +1,78 @@
-
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import "./Brandname.css";
 
 function BrandList() {
-
-    // Stores all brands
     const [brands, setBrands] = useState([]);
+    const [paused, setPaused] = useState(false);
+    const trackRef = useRef(null);
 
-    // Runs when the component loads
+    // Get brands from the backend
     useEffect(() => {
-
         async function getBrands() {
-
-            // Ask backend for brand data
-            const response = await fetch(
-                "http://localhost:5000/api/brands"
-            );
-
-            // Convert response into JavaScript data
-            const data = await response.json();
-
-            // Store all brands
-            setBrands(data);
+            try {
+                const response = await fetch("http://localhost:5000/api/brands");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                setBrands(await response.json());
+            } catch (error) {
+                console.error("Could not load brands:", error);
+            }
         }
 
         getBrands();
-
     }, []);
 
-    return (
-        <div>
+    // Move the slider: 1 = next, -1 = previous
+    const slide = (direction) => {
+        const track = trackRef.current;
+        if (!track) return;
+        const end = track.scrollWidth - track.clientWidth;
 
+        if (direction === 1 && track.scrollLeft >= end - 5) {
+            track.scrollTo({ left: 0, behavior: "smooth" });
+        } else if (direction === -1 && track.scrollLeft <= 5) {
+            track.scrollTo({ left: end, behavior: "smooth" });
+        } else {
+            track.scrollBy({
+                left: direction * track.clientWidth * 0.8,
+                behavior: "smooth",
+            });
+        }
+    };
+
+    // Auto slide every 3 seconds, pause on hover
+    useEffect(() => {
+        if (paused) return;
+        const interval = setInterval(() => slide(1), 3000);
+        return () => clearInterval(interval);
+    }, [paused]);
+
+    return (
+        <section className="brands">
             <h2>Browse Bikes By Brand</h2>
 
-            {brands.map((brand) => (
+            <div
+                className="brand-slider"
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+            >
+                <button className="brand-arrow" onClick={() => slide(-1)} aria-label="Previous">
+                    ❮
+                </button>
 
-                <div key={brand._id}>
-
-                    <img
-                        src={brand.logo}
-                        alt={brand.name}
-                        width="80"
-                    />
-
-                    <p>{brand.name}</p>
-
+                <div className="brand-track" ref={trackRef}>
+                    {brands.map((brand) => (
+                        <div key={brand._id} className="brand-card">
+                            <img src={brand.logo} alt={brand.name} />
+                            <p>{brand.name}</p>
+                        </div>
+                    ))}
                 </div>
 
-            ))}
-
-        </div>
+                <button className="brand-arrow" onClick={() => slide(1)} aria-label="Next">
+                    ❯
+                </button>
+            </div>
+        </section>
     );
 }
 
